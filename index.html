@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>App 下载</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .logo {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: white;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .download-section {
+            margin-bottom: 30px;
+        }
+
+        .device-info {
+            background: #f5f7fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .device-info strong {
+            color: #667eea;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 16px 30px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .download-btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-ios {
+            background: linear-gradient(135deg, #000000 0%, #434343 100%);
+            color: white;
+        }
+
+        .btn-android {
+            background: linear-gradient(135deg, #3ddc84 0%, #2ca05a 100%);
+            color: white;
+        }
+
+        .btn-icon {
+            width: 24px;
+            height: 24px;
+            margin-right: 10px;
+        }
+
+        .other-platform {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .other-platform h3 {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .platform-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .platform-link {
+            flex: 1;
+            min-width: 140px;
+            padding: 12px 20px;
+            background: #f5f7fa;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .platform-link:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .qr-code {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f5f7fa;
+            border-radius: 12px;
+            display: none;
+        }
+
+        .qr-code.show {
+            display: block;
+        }
+
+        .qr-code h3 {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .qr-placeholder {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto;
+            background: white;
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 14px;
+        }
+
+        .footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 12px;
+            color: #999;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .download-btn {
+                font-size: 16px;
+                padding: 14px 25px;
+            }
+
+            .platform-links {
+                flex-direction: column;
+            }
+
+            .platform-link {
+                width: 100%;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">📱</div>
+        <h1>下载我们的 App</h1>
+        <p class="subtitle">随时随地，畅享精彩体验</p>
+
+        <div class="device-info" id="deviceInfo">
+            检测中...
+        </div>
+
+        <div class="download-section">
+            <!-- iOS Download Button -->
+            <a href="#" class="download-btn btn-ios hidden" id="iosBtn">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
+                </svg>
+                App Store 下载
+            </a>
+
+            <!-- Android Download Button -->
+            <a href="#" class="download-btn btn-android hidden" id="androidBtn">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M17.6,9.48l1.84-3.18c0.16-0.31,0.04-0.69-0.26-0.85c-0.29-0.15-0.65-0.06-0.83,0.22l-1.88,3.24 c-2.86-1.21-6.08-1.21-8.94,0L5.65,5.67c-0.19-0.29-0.58-0.38-0.87-0.2C4.5,5.65,4.41,6.01,4.56,6.3L6.4,9.48 C3.3,11.25,1.28,14.44,1,18h22C22.72,14.44,20.7,11.25,17.6,9.48z M7,15.25c-0.69,0-1.25-0.56-1.25-1.25 c0-0.69,0.56-1.25,1.25-1.25S8.25,13.31,8.25,14C8.25,14.69,7.69,15.25,7,15.25z M17,15.25c-0.69,0-1.25-0.56-1.25-1.25 c0-0.69,0.56-1.25,1.25-1.25s1.25,0.56,1.25,1.25C18.25,14.69,17.69,15.25,17,15.25z"/>
+                </svg>
+                Google Play 下载
+            </a>
+        </div>
+
+        <div class="other-platform">
+            <h3>其他下载方式</h3>
+            <div class="platform-links">
+                <a href="#" class="platform-link" id="iosLink">iOS 版本</a>
+                <a href="#" class="platform-link" id="androidLink">Android 版本</a>
+            </div>
+        </div>
+
+        <div class="qr-code" id="qrCode">
+            <h3>扫描二维码下载</h3>
+            <div class="qr-placeholder">
+                二维码位置<br>
+                (可替换为实际二维码)
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>支持 iOS 12.0+ 和 Android 5.0+</p>
+            <p style="margin-top: 5px;">© 2025 Your Company. All rights reserved.</p>
+        </div>
+    </div>
+
+    <script>
+        // 检测用户设备
+        function detectDevice() {
+            const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+            const deviceInfo = document.getElementById('deviceInfo');
+            const iosBtn = document.getElementById('iosBtn');
+            const androidBtn = document.getElementById('androidBtn');
+            const qrCode = document.getElementById('qrCode');
+
+            // 检测 iOS
+            if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
+                deviceInfo.innerHTML = '检测到您正在使用 <strong>iOS 设备</strong>';
+                iosBtn.classList.remove('hidden');
+                androidBtn.classList.add('hidden');
+                return 'iOS';
+            }
+            // 检测 Android
+            else if (/android/i.test(userAgent)) {
+                deviceInfo.innerHTML = '检测到您正在使用 <strong>Android 设备</strong>';
+                androidBtn.classList.remove('hidden');
+                iosBtn.classList.add('hidden');
+                return 'Android';
+            }
+            // 桌面设备
+            else {
+                deviceInfo.innerHTML = '请使用手机扫描二维码下载，或点击下方链接';
+                iosBtn.classList.remove('hidden');
+                androidBtn.classList.remove('hidden');
+                qrCode.classList.add('show');
+                return 'Desktop';
+            }
+        }
+
+        // 设置下载链接
+        function setupDownloadLinks() {
+            // 替换为您的实际下载链接
+            const IOS_DOWNLOAD_URL = 'https://apps.apple.com/app/your-app-id';
+            const ANDROID_DOWNLOAD_URL = 'https://play.google.com/store/apps/details?id=your.package.name';
+            
+            // 或者使用直接下载链接
+            // const ANDROID_DOWNLOAD_URL = 'https://your-domain.com/app-release.apk';
+
+            document.getElementById('iosBtn').href = IOS_DOWNLOAD_URL;
+            document.getElementById('androidBtn').href = ANDROID_DOWNLOAD_URL;
+            document.getElementById('iosLink').href = IOS_DOWNLOAD_URL;
+            document.getElementById('androidLink').href = ANDROID_DOWNLOAD_URL;
+
+            // 添加下载统计（可选）
+            document.querySelectorAll('.download-btn, .platform-link').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    const platform = this.id.includes('ios') ? 'iOS' : 'Android';
+                    console.log(`下载点击: ${platform}`);
+                    // 这里可以添加统计代码，例如 Google Analytics
+                    // gtag('event', 'download_click', { 'platform': platform });
+                });
+            });
+        }
+
+        // 页面加载完成后执行
+        window.addEventListener('DOMContentLoaded', function() {
+            detectDevice();
+            setupDownloadLinks();
+        });
+    </script>
+</body>
+</html>
